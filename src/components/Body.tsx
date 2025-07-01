@@ -25,15 +25,15 @@ const Body: React.FC<BodyProps> = ({ handleDemoStart }) => {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.8, delay: 1.5 }}
       >
-        <motion.button
+        {/* <motion.button
           type="button"
           className="h-[45px] w-[130px] rounded-full bg-limeGreen2 font-baloo2 text-[15px] text-black"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => handleDemoStart("en")}
-        >
-          {"Try in English"}
-        </motion.button>
+        > */}
+          {/* {"Try in English"}
+        </motion.button> */}
         <motion.button
           type="button"
           className="h-[45px] w-[130px] rounded-full bg-black font-sans text-[15px] text-white "
@@ -41,7 +41,7 @@ const Body: React.FC<BodyProps> = ({ handleDemoStart }) => {
           whileTap={{ scale: 0.95 }}
           onClick={() => handleDemoStart("ar")}
         >
-          {"جرب الان بالعربية"}
+          {"English"}
         </motion.button>
       </motion.div>
     </div>

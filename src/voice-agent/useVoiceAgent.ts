@@ -5,19 +5,25 @@ import { agentTools } from "./agent-tools";
  * The agent ID used for the Hamsa arabic voice agent.
  * @constant {string}
  */
-const ARABIC_AGENT_ID = "20664578-ba51-4362-b782-46f785344519";
+const ARABIC_AGENT_ID = "75a2a6c1-3c28-4732-949a-4b6fdab91f0b";
+// 3c0a372e-eb2a-4e70-bce8-df09b9417f33 - english
 
 /**
  * The agent ID used for the Hamsa english voice agent.
  * @constant {string}
  */
 
-const ENGLISH_AGENT_ID = "76252fd2-a1a2-47df-9812-7067e842c228";
+const ENGLISH_AGENT_ID = "3c0a372e-eb2a-4e70-bce8-df09b9417f33";
 /**
  * The API key used for the Hamsa voice agent.
  * @constant {string}
  */
 const API_KEY = import.meta.env.VITE_HAMSA_API_KEY;
+
+// kudh se add kiya hai
+console.log("FULL ENV:", import.meta.env);
+console.log("HAMSA KEY:", import.meta.env.VITE_HAMSA_API_KEY);
+//yaha tak
 
 /**
  * Instance of the Hamsa voice agent.
@@ -111,6 +117,14 @@ const useVoiceAgent = () => {
    */
   const startAgent = (language: "ar" | "en"): void => {
     try {
+      // Validate API key
+      if (!API_KEY || API_KEY === "YOUR_API_KEY_HERE") {
+        console.error(
+          "API_KEY is not set. Please add VITE_HAMSA_API_KEY to your .env.local file",
+        );
+        return;
+      }
+
       agent.start({
         ...agentParams,
         agentId: language === "ar" ? ARABIC_AGENT_ID : ENGLISH_AGENT_ID,
@@ -123,7 +137,8 @@ const useVoiceAgent = () => {
       });
       console.log("Agent started successfully");
     } catch (error) {
-      console.error("Failed to start agent:", error);
+      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+      console.error("Failed to start agent:", (error as any)?.message || error);
     }
   };
 
