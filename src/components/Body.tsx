@@ -32,7 +32,7 @@ const Body: React.FC<BodyProps> = ({ handleDemoStart }) => {
           whileTap={{ scale: 0.95 }}
           onClick={() => handleDemoStart("en")}
         > */}
-          {/* {"Try in English"}
+        {/* {"Try in English"}
         </motion.button> */}
         <motion.button
           type="button"

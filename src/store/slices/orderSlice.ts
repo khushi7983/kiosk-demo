@@ -113,13 +113,13 @@ export const createOrderSlice: StateCreator<OrderSlice> = (set, get) => ({
     }
 
     const existingItem = get().currentOrder.find(
-      (orderItem) => orderItem.id === itemId
+      (orderItem) => orderItem.id === itemId,
     );
 
     const setCurrentOrder = () => {
       set((state) => {
         const existingItemIndex = state.currentOrder.findIndex(
-          (orderItem) => orderItem.id === itemId
+          (orderItem) => orderItem.id === itemId,
         );
 
         if (existingItemIndex !== -1) {
@@ -183,7 +183,7 @@ export const createOrderSlice: StateCreator<OrderSlice> = (set, get) => ({
     }
 
     const existingOrderItem = get().currentOrder.find(
-      (orderItem) => orderItem.id === itemId
+      (orderItem) => orderItem.id === itemId,
     );
 
     if (!existingOrderItem) {
@@ -196,9 +196,7 @@ export const createOrderSlice: StateCreator<OrderSlice> = (set, get) => ({
 
     set((state) => ({
       currentOrder: state.currentOrder.map((orderItem) =>
-        orderItem.id === itemId
-          ? { ...orderItem, quantity }
-          : orderItem
+        orderItem.id === itemId ? { ...orderItem, quantity } : orderItem,
       ),
     }));
     console.log(`Edited item in order: ${itemId} to quantity ${quantity}`);
@@ -211,19 +209,15 @@ export const createOrderSlice: StateCreator<OrderSlice> = (set, get) => ({
    */
   removeItemFromOrder: (itemId: string) => {
     const existingOrderItem = get().currentOrder.find(
-      (orderItem) => orderItem.id === itemId
+      (orderItem) => orderItem.id === itemId,
     );
 
     if (!existingOrderItem) {
-      throw new Error(
-        `Error: Item with id ${itemId} not found in order.`
-      );
+      throw new Error(`Error: Item with id ${itemId} not found in order.`);
     }
 
     set((state) => ({
-      currentOrder: state.currentOrder.filter(
-        (item) => item.id !== itemId
-      ),
+      currentOrder: state.currentOrder.filter((item) => item.id !== itemId),
     }));
     console.log(`Removed item from order: ${itemId}`);
   },
@@ -237,7 +231,7 @@ export const createOrderSlice: StateCreator<OrderSlice> = (set, get) => ({
     const currentOrder = get().currentOrder;
     const itemsTotal = currentOrder.reduce(
       (sum, item) => sum + item.price * item.quantity,
-      0
+      0,
     );
     const deliveryCost = 0.5; // Fixed delivery cost, adjust as needed
     const total = itemsTotal + deliveryCost;

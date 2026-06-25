@@ -2,7 +2,6 @@ import { initialState } from "@/store/initialState";
 import { useKioskStore } from "@/store/kioskStore";
 import { getMenuItemObject } from "@/lib/utils";
 
-
 const debugEnabled = true;
 
 // biome-ignore lint/suspicious/noExplicitAny: <explanation>
@@ -22,7 +21,7 @@ export const agentTools = [
         const successMessage = `You are now in the category ${categoryId}. Which item do you want to order?`;
         debugLog("Result of select_category:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in select_category:", error.message);
         return error.message;
@@ -44,13 +43,11 @@ export const agentTools = [
     fn: (itemId: string, quantity: number, categoryId: string): string => {
       debugLog("Adding item to order:", { itemId, quantity, categoryId });
       try {
-        const { currentCategory, selectCategory, addItemToOrder } = useKioskStore.getState();
+        const { currentCategory, selectCategory, addItemToOrder } =
+          useKioskStore.getState();
 
         // Change category if necessary
-        if (
-          categoryId &&
-          currentCategory?.id !== categoryId
-        ) {
+        if (categoryId && currentCategory?.id !== categoryId) {
           selectCategory(categoryId);
           debugLog("Category changed to:", categoryId);
         }
@@ -62,13 +59,15 @@ export const agentTools = [
         const item = getMenuItemObject(itemId);
         if (!item) {
           // This should not happen as addItemToOrder would have thrown an error
-          throw new Error(`Error: Item with id ${itemId} not found after adding.`);
+          throw new Error(
+            `Error: Item with id ${itemId} not found after adding.`,
+          );
         }
 
         const successMessage = `Added ${quantity} of ${item.name} to your order.`;
         debugLog("Result of add_item_to_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in add_item_to_order:", error.message);
         return error.message;
@@ -106,7 +105,7 @@ export const agentTools = [
         const successMessage = `You have edited the quantity of ${itemId} to ${quantity}.`;
         debugLog("Result of edit_item_in_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in edit_item_in_order:", error.message);
         return error.message;
@@ -138,7 +137,7 @@ export const agentTools = [
         const successMessage = `You have removed ${itemId} from your order.`;
         debugLog("Result of remove_item_from_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in remove_item_from_order:", error.message);
         return error.message;
@@ -165,7 +164,7 @@ export const agentTools = [
         const successMessage = "Order was cancelled.";
         debugLog("Result of cancel_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in cancel_order:", error.message);
         return error.message;
@@ -185,7 +184,7 @@ export const agentTools = [
         const successMessage = "Order was completed successfully.";
         debugLog("Result of complete_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in complete_order:", error.message);
         return error.message;
@@ -204,7 +203,7 @@ export const agentTools = [
         const successMessage = "You are now in the main menu.";
         debugLog("Result of go_to_main_menu:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in go_to_main_menu:", error.message);
         return error.message;
@@ -223,7 +222,7 @@ export const agentTools = [
         const successMessage = "The order has started over.";
         debugLog("Result of reset_order_and_start_new_order:", successMessage);
         return successMessage;
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
       } catch (error: any) {
         debugLog("Error in reset_order_and_start_new_order:", error.message);
         return error.message;
